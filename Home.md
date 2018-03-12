@@ -1,4 +1,4 @@
-# Welcome to the InciManager_i2b wiki!
+### Welcome to the InciManager_i2b wiki!
 
 Here we will store team meetings decisions and instructions to run the project
 
