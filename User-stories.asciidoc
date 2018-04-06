@@ -1,4 +1,4 @@
-### Scenario: Person/Entity reports incident ###
+### Scenario: Person reports incident ###
 --------------------------------------------------------------
 AS 		CITIZEN
 I WANT		TO REPORT INCIDENTS
@@ -15,6 +15,22 @@ THEN		THE INCIDENT IS SENT TO THE INCIDENT DASHBOARD
 	AND	THE CITIZEN VIEWS THE INCIDENT (AND ITS STATE)
 --------------------------------------------------------------
 
+### Scenario: Entity reports incident ###
+--------------------------------------------------------------
+AS 		ENTITY
+I WANT		TO REPORT INCIDENTS
+SO THAT		THE RESPONSE TEAM COMES ASAP
+
+SCENARIO	ENTITY REPORTS AN INCIDENT
+GIVEN		THE ENTITY IS REGISTERED
+	AND	THEY REMEMBER THEIR LOGIN DATA
+	AND	THEY HAVE INTERNET CONNECTION
+WHEN		THEY ACCESS '/INCIDENT/CREATE'
+	AND	THEY REPORT THE INCIDENT
+	AND	THE INCIDENT IS CREATED AND PROCESSED
+THEN		THE INCIDENT IS SENT TO THE INCIDENT DASHBOARD
+	AND	THEY VIEW THE INCIDENT (AND ITS STATE)
+--------------------------------------------------------------
 
 ### Scenario: Sensor reports incident ###
 ---------------------------------------------------------------
@@ -57,5 +73,5 @@ GIVEN		A CITIZEN WANTS TO LOG IN
 WHEN		THEY ACCESS '/AGENTFORM'
 	AND	THEY FILL THE FORM WITH WRONG INFORMATION
 	AND	THEY CLICK SUBMIT
-THEN		A ERROR MESSAGE IS SHOWN
+THEN		AN ERROR MESSAGE IS SHOWN
 -----------------------------------------------
