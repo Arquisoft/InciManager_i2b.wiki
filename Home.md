@@ -1,7 +1,5 @@
 ### Welcome to the InciManager_i2b wiki!
 
-Here we will store team meetings decisions and instructions to run the project
+The main purpose of the project's wiki is hold the team meeting discussions and the periodic teacher reviews. Also some other stuff like the user stories may be added.
 
-**Disclaimer**: this wiki is under construction.
-![Cool dog construction site](https://thumbs.dreamstime.com/z/dog-under-construction-25649288.jpg)
-
+The wiki is mainly maintained by [Carmen](https://github.com/carmee-en).
