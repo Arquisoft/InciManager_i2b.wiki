@@ -39,10 +39,16 @@ I WANT		TO REPORT INCIDENTS
 SO THAT		THE RESPONSE TEAM COMES ASAP
 
 SCENARIO	SENSOR REPORTS AN INCIDENT
-GIVEN		THE SENSOR HAS INTERNET CONNECTION
-WHEN		THE SENSOR POSTS AN INCIDENT TO '/INCIDENT/CREATE'
-THEN		THE INCIDENT IS SENT TO THE INCIDENT DASHBOARD
-	AND	THE RESPONSIBLE PERSON VIEWS THE INCIDENT (AND ITS STATE)
+GIVEN		A LIST OF SENSORS:
+                | username | password | kind   |
+                | sonny    | pass123  | Sensor |
+                | paco     | pacoo42  | Sensor |
+                | tony     | suuu142  | Entity |
+WHEN		THE SENSOR WITH USERNAME 'sonny' and password 'pass123' POSTS AN INCIDENT
+THEN		THE SENSOR RECEIVES STATUS CODE OF 200
+	AND	THE SENSOR RECEIVES THE STRING 'Incident correctly sent!'
+	AND	THE INCIDENT IS STORED
+	AND	AN OPERATOR IS ASSIGNED TO THE INCIDENT
 ---------------------------------------------------------------
 
 ### Scenario: Person logs in 
@@ -52,12 +58,15 @@ I WANT		TO LOG IN TO THE SYSTEM
 SO THAT		I CAN REPORT AN INCIDENT or/and VIEW STATE OF REPORTED INCIDENTS
 
 SCENARIO	CITIZEN LOGS IN
-GIVEN		THEY ARE AN AGENT
-	AND	THEY KNOW THEIR LOG IN INFORMATION
-WHEN		THEY ACCESS '/AGENTFORM'
-	AND	THEY ENTER A CORRECT USERNAME PASSWORD COMBINATION
-	AND 	THEY CLICK SUBMIT
-THEN		THE CITIZEN LOGS IN THE SYSTEM
+GIVEN		A LIST OF AGENTS
+                | username | password | kind    |
+                | sonny    | pass123  | Person  |
+                | paco     | pacoo42  | Sensor  |
+                | tony     | suuu142  | Entity  |
+WHEN		THE USER ACCESSER '/AGENTFORM'
+	AND	THE USER LOGS IN WITH USERNAME 'sonny' password 'pass123' and kind 'Person'
+THEN		THE USER RECEIVES STATUS CODE OF 302
+        AND     THE USER RECEIVES THE PAGE '/incidents'
 ----------------------------------------------------------------------------
 
 
@@ -75,3 +84,18 @@ WHEN		THEY ACCESS '/AGENTFORM'
 	AND	THEY CLICK SUBMIT
 THEN		AN ERROR MESSAGE IS SHOWN
 -----------------------------------------------
+
+### Scenario: Person queries his incidents ###
+---------------------------------------------------------------
+AS 		PERSON
+I WANT		QUERY MY INCIDENTS
+SO THAT		I CAN FOLLOW THEIR EVOLUTION
+
+SCENARIO	PERSON QUERIES HIS INCIDENTS
+GIVEN		A PERSON WITH USERNAME 'sonny' AND PASSWORD 'pass123'
+        AND     5 INCIDENTS BELONGING TO THE PERSON
+WHEN		THE PERSON LOGS IN THE SYSTEM
+        AND     THE PERSON ACCESSES '/incidents'
+THEN	        THE PERSON RECEIVES STATUS CODE OF 200
+	AND	THE PERSON CAN SEE HIS 5 INCIDENTS
+---------------------------------------------------------------
