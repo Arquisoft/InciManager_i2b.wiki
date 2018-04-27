@@ -1,3 +1,4 @@
+## Reporting incidents 
 ### Scenario: Person reports incident ###
 --------------------------------------------------------------
 AS 		CITIZEN
@@ -5,14 +6,19 @@ I WANT		TO REPORT INCIDENTS
 SO THAT		THE RESPONSE TEAM COMES ASAP
 
 SCENARIO	CITIZEN REPORTS AN INCIDENT
-GIVEN		THE CITIZEN IS REGISTERED
-	AND	THEY REMEMBER THEIR LOGIN DATA
-	AND	THEY HAVE INTERNET CONNECTION
-WHEN		THE CITIZEN ACCESSES '/INCIDENT/CREATE'
-	AND	THE CITIZEN REPORTS THE INCIDENT
-	AND	THE INCIDENT IS CREATED AND PROCESSED
-THEN		THE INCIDENT IS SENT TO THE INCIDENT DASHBOARD
-	AND	THE CITIZEN VIEWS THE INCIDENT (AND ITS STATE)
+GIVEN		A LIST OF AGENTS:
+                | username | password | kind   |
+                | sonny    | pass123  | Person |
+                | paco     | pacoo42  | Sensor |
+                | tony     | suuu142  | Entity |
+        AND     AN AGENT WITH USERNAME 'sonny' PASSWORD 'pass123' AND KIND 'Person'
+WHEN		THE AGENT LOGS IN
+        AND     THE AGENT ACCESSES "incident/create?method=form"
+	AND     THE AGENT POSTS AN INCIDENT
+THEN		THE AGENT RECEIVES STATUS CODE OF 200
+	AND	THE AGENT RECEIVES THE STRING 'Incident correctly sent!'
+	AND	THE INCIDENT IS STORED
+	AND	AN OPERATOR IS ASSIGNED TO THE INCIDENT
 --------------------------------------------------------------
 
 ### Scenario: Entity reports incident ###
@@ -22,14 +28,19 @@ I WANT		TO REPORT INCIDENTS
 SO THAT		THE RESPONSE TEAM COMES ASAP
 
 SCENARIO	ENTITY REPORTS AN INCIDENT
-GIVEN		THE ENTITY IS REGISTERED
-	AND	THEY REMEMBER THEIR LOGIN DATA
-	AND	THEY HAVE INTERNET CONNECTION
-WHEN		THEY ACCESS '/INCIDENT/CREATE'
-	AND	THEY REPORT THE INCIDENT
-	AND	THE INCIDENT IS CREATED AND PROCESSED
-THEN		THE INCIDENT IS SENT TO THE INCIDENT DASHBOARD
-	AND	THEY VIEW THE INCIDENT (AND ITS STATE)
+GIVEN		A LIST OF AGENTS:
+                | username | password | kind   |
+                | sonny    | pass123  | Person |
+                | paco     | pacoo42  | Sensor |
+                | tony     | suuu142  | Entity |
+        AND     AN AGENT WITH USERNAME 'tony' PASSWORD 'suuu142' AND KIND 'Entity'
+WHEN		THE AGENT LOGS IN
+        AND     THE AGENT ACCESSES "incident/create?method=form"
+	AND     THE AGENT POSTS AN INCIDENT
+THEN		THE AGENT RECEIVES STATUS CODE OF 200
+	AND	THE AGENT RECEIVES THE STRING 'Incident correctly sent!'
+	AND	THE INCIDENT IS STORED
+	AND	AN OPERATOR IS ASSIGNED TO THE INCIDENT
 --------------------------------------------------------------
 
 ### Scenario: Sensor reports incident ###
@@ -39,7 +50,7 @@ I WANT		TO REPORT INCIDENTS
 SO THAT		THE RESPONSE TEAM COMES ASAP
 
 SCENARIO	SENSOR REPORTS AN INCIDENT
-GIVEN		A LIST OF SENSORS:
+GIVEN		A LIST OF AGENTS:
                 | username | password | kind   |
                 | sonny    | pass123  | Sensor |
                 | paco     | pacoo42  | Sensor |
@@ -51,7 +62,8 @@ THEN		THE SENSOR RECEIVES STATUS CODE OF 200
 	AND	AN OPERATOR IS ASSIGNED TO THE INCIDENT
 ---------------------------------------------------------------
 
-### Scenario: Person logs in 
+## Logging in
+### Scenario: Person logs in correctly
 ----------------------------------------------------------------------------
 AS		CITIZEN
 I WANT		TO LOG IN TO THE SYSTEM
@@ -70,21 +82,42 @@ THEN		THE USER RECEIVES STATUS CODE OF 302
 ----------------------------------------------------------------------------
 
 
-### Scenario: Person enters incorrect login data ###
+### Scenario: Person enters wrong username and password ###
 -----------------------------------------------
 AS		CITIZEN
 I WANT		TO BE NOTICED WHEN THE LOG IN DATA IS INCORRECT
 SO THAT		I KNOW THE SYSTEM IS NOT DOWN AND THE PROBLEM LIES IN MY INPUT
 
-SCENARIO	CITIZEN ENTERS WRONG LOG IN INFO
-GIVEN		A CITIZEN WANTS TO LOG IN
-	AND	THEY ARE REGISTERED
-WHEN		THEY ACCESS '/AGENTFORM'
-	AND	THEY FILL THE FORM WITH WRONG INFORMATION
-	AND	THEY CLICK SUBMIT
-THEN		AN ERROR MESSAGE IS SHOWN
+SCENARIO	CITIZEN ENTERS WRONG USERNAME AND PASSWORD
+Given a list of agents:
+	| username	| password | kind    |
+	| sonny 	| pass123  | Person  |
+	| paco  	| pacoo42  | Sensor  |
+	| tony  	| suuu142  | Entity  |
+WHEN THE USER ACCESSES "/agentform"
+    AND THE USER LOGS IN WITH USERNAME "juana" PASSWORD "wrongpassword" AND KIND "Person"
+THEN THE USER RECEIVES STATUS CODE OF 302
+    AND THE USER RECEIVES THE PAGE "/agentform?error=true"
 -----------------------------------------------
 
+### Scenario: Person enters wrong username and password ###
+-----------------------------------------------
+AS		CITIZEN
+I WANT		TO BE NOTICED WHEN THE LOG IN DATA IS INCORRECT
+SO THAT		I KNOW THE SYSTEM IS NOT DOWN AND THE PROBLEM LIES IN MY INPUT
+
+GIVEN A LIST OF AGENTS:
+	| username	| password | kind    |
+	| sonny 	| pass123  | Person  |
+	| paco  	| pacoo42  | Sensor  |
+	| tony  	| suuu142  | Entity  |
+WHEN THE USER ACCESSES "/agentform"
+    AND THE USER LOGS IN WITH USERNAME "sonny" PASSWORD "wrongpassword" AND KIND "Person"
+THEN THE USER RECEIVES STATUS CODE OF 302
+    AND THE USER RECEIVES THE PAGE "/agentform?error=true"
+-----------------------------------------------
+
+## Incident querying
 ### Scenario: Person queries his incidents ###
 ---------------------------------------------------------------
 AS 		PERSON
