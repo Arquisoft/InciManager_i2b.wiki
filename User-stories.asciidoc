@@ -132,3 +132,36 @@ WHEN		THE PERSON LOGS IN THE SYSTEM
 THEN	        THE PERSON RECEIVES STATUS CODE OF 200
 	AND	THE PERSON CAN SEE HIS 5 INCIDENTS
 ---------------------------------------------------------------
+
+### Scenario:  Entity queries his incidents ###
+---------------------------------------------------------------
+AS 		ENTITY
+I WANT		QUERY MY INCIDENTS
+SO THAT		I CAN FOLLOW THEIR EVOLUTION
+
+SCENARIO	ENTITY QUERIES HIS INCIDENTS
+GIVEN		AN ENTITY WITH USERNAME 'paco' AND PASSWORD 'paqui123'
+        AND     5 INCIDENTS BELONGING TO THE ENTITY
+WHEN		THE ENTITY LOGS IN THE SYSTEM
+        AND     THE ENTITY ACCESSES '/incidents'
+THEN	        THE ENTITY RECEIVES STATUS CODE OF 200
+	AND	THE ENTITY CAN SEE HIS 5 INCIDENTS
+---------------------------------------------------------------
+
+
+### Scenario: Person checks the status of his incidents
+---------------------------------------------------------------
+AS 		PERSON
+I WANT		QUERY MY INCIDENTS
+SO THAT		I CAN CHECK THEIR CURRENT STATE
+
+SCENARIO	PERSON CHECKS INCIDENTS STATUS
+GIVEN		A PERSON WITH USERNAME 'paco' AND PASSWORD 'paqui123'
+        AND     1 UNASSIGNED INCIDENT BELONGING TO THE PERSON
+WHEN		THE PERSON LOGS IN THE SYSTEM
+        AND     THE PERSON ACCESSES '/incidents'
+THEN	        THE PERSON RECEIVES STATUS CODE OF 200
+	AND	THE PERSON CAN SEE THE INCIDENT STATE
+        AND     THE INCIDENT IS OPENED
+        AND     THE PERSON CAN REFRESH '/incidents'
+        AND     THE PERSON CAN SEE THE NEW STATUS OF HIS INCIDENT
