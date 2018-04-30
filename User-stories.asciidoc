@@ -133,19 +133,19 @@ THEN	        THE PERSON RECEIVES STATUS CODE OF 200
 	AND	THE PERSON CAN SEE HIS 5 INCIDENTS
 ---------------------------------------------------------------
 
-### Scenario:  Entity queries his incidents ###
+### Scenario:  Entity queries its incidents ###
 ---------------------------------------------------------------
 AS 		ENTITY
 I WANT		QUERY MY INCIDENTS
 SO THAT		I CAN FOLLOW THEIR EVOLUTION
 
-SCENARIO	ENTITY QUERIES HIS INCIDENTS
+SCENARIO	ENTITY QUERIES ITS INCIDENTS
 GIVEN		AN ENTITY WITH USERNAME 'paco' AND PASSWORD 'paqui123'
         AND     5 INCIDENTS BELONGING TO THE ENTITY
 WHEN		THE ENTITY LOGS IN THE SYSTEM
         AND     THE ENTITY ACCESSES '/incidents'
 THEN	        THE ENTITY RECEIVES STATUS CODE OF 200
-	AND	THE ENTITY CAN SEE HIS 5 INCIDENTS
+	AND	THE ENTITY CAN SEE ITS 5 INCIDENTS
 ---------------------------------------------------------------
 
 
